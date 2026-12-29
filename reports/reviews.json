@@ -1,0 +1,64 @@
+{
+  "reviews": {
+    "train": 2283,
+    "valid": 285,
+    "test": 286
+  },
+  "models": {
+    "TF-IDF with logistic regression": {
+      "macro_f1": 0.6909,
+      "complaint_f1": 0.861,
+      "praise_f1": 0.7559,
+      "aspect_accuracy": 0.9441
+    },
+    "IndoBERT, fine-tuned": {
+      "macro_f1": 0.7534,
+      "complaint_f1": 0.899,
+      "praise_f1": 0.8582,
+      "aspect_accuracy": 0.9608
+    }
+  },
+  "cut": 0.65,
+  "complaints_by_aspect": {
+    "Air conditioning": {
+      "f1": 0.945,
+      "examples": 45
+    },
+    "Hot water": {
+      "f1": 0.909,
+      "examples": 38
+    },
+    "Smell": {
+      "f1": 0.85,
+      "examples": 41
+    },
+    "Overall": {
+      "f1": 0.0,
+      "examples": 5
+    },
+    "Cleanliness": {
+      "f1": 0.91,
+      "examples": 96
+    },
+    "Bed and linen": {
+      "f1": 0.876,
+      "examples": 80
+    },
+    "Service": {
+      "f1": 0.907,
+      "examples": 43
+    },
+    "Breakfast": {
+      "f1": 0.815,
+      "examples": 14
+    },
+    "TV": {
+      "f1": 0.926,
+      "examples": 26
+    },
+    "Wi-Fi": {
+      "f1": 0.971,
+      "examples": 35
+    }
+  }
+}

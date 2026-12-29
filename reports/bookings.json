@@ -1,0 +1,287 @@
+{
+  "rows": {
+    "train": 206077,
+    "calibration": 31363,
+    "test": 59005
+  },
+  "bookings": {
+    "train": 54207,
+    "calibration": 8729,
+    "test": 14284
+  },
+  "loss_rate": {
+    "train": 0.0789,
+    "calibration": 0.0711,
+    "test": 0.054
+  },
+  "models": {
+    "Past rate by segment": {
+      "roc_auc": 0.7014,
+      "pr_auc": 0.1132,
+      "brier": 0.0508,
+      "calibration_error": 0.0298
+    },
+    "Logistic regression": {
+      "roc_auc": 0.7086,
+      "pr_auc": 0.1642,
+      "brier": 0.0497,
+      "calibration_error": 0.0236
+    },
+    "Gradient boosting": {
+      "roc_auc": 0.7493,
+      "pr_auc": 0.1647,
+      "brier": 0.0493,
+      "calibration_error": 0.0126
+    },
+    "Gradient boosting, calibrated": {
+      "roc_auc": 0.7468,
+      "pr_auc": 0.1567,
+      "brier": 0.0483,
+      "calibration_error": 0.0099
+    }
+  },
+  "by_horizon": {
+    "30": {
+      "roc_auc": 0.7223,
+      "pr_auc": 0.2644,
+      "brier": 0.1028,
+      "calibration_error": 0.0324
+    },
+    "14": {
+      "roc_auc": 0.6798,
+      "pr_auc": 0.1354,
+      "brier": 0.0684,
+      "calibration_error": 0.013
+    },
+    "7": {
+      "roc_auc": 0.6367,
+      "pr_auc": 0.0583,
+      "brier": 0.0372,
+      "calibration_error": 0.0196
+    },
+    "3": {
+      "roc_auc": 0.6297,
+      "pr_auc": 0.0489,
+      "brier": 0.0244,
+      "calibration_error": 0.0171
+    },
+    "1": {
+      "roc_auc": 0.6248,
+      "pr_auc": 0.0343,
+      "brier": 0.018,
+      "calibration_error": 0.0162
+    }
+  },
+  "nightly": {
+    "dispersion": {
+      "1": 1.465,
+      "3": 1.556,
+      "7": 1.379,
+      "14": 1.451,
+      "30": 2.609
+    },
+    "interval_80_coverage": 0.9,
+    "mean_abs_error": {
+      "1": {
+        "model": 1.18,
+        "fixed_share": 0.99
+      },
+      "3": {
+        "model": 1.35,
+        "fixed_share": 1.32
+      },
+      "7": {
+        "model": 1.68,
+        "fixed_share": 2.43
+      },
+      "14": {
+        "model": 1.83,
+        "fixed_share": 2.85
+      },
+      "30": {
+        "model": 2.47,
+        "fixed_share": 3.56
+      }
+    },
+    "costs": {
+      "empty_room": 100.0,
+      "walked_guest": 250.0
+    },
+    "policies": {
+      "1": {
+        "nights": 246,
+        "saving_vs_none": {
+          "mean": 1.4,
+          "low": -9.5,
+          "high": 13.3
+        },
+        "No overbooking": {
+          "cost_per_night": 94.3,
+          "nights_with_walks": 0,
+          "guests_walked": 0,
+          "rooms_left_empty": 232
+        },
+        "Fixed share": {
+          "cost_per_night": 124.6,
+          "nights_with_walks": 56,
+          "guests_walked": 75,
+          "rooms_left_empty": 119
+        },
+        "Past rate with margin": {
+          "cost_per_night": 96.3,
+          "nights_with_walks": 26,
+          "guests_walked": 30,
+          "rooms_left_empty": 162
+        },
+        "Model": {
+          "cost_per_night": 92.9,
+          "nights_with_walks": 33,
+          "guests_walked": 35,
+          "rooms_left_empty": 141
+        }
+      },
+      "3": {
+        "nights": 246,
+        "saving_vs_none": {
+          "mean": 0.4,
+          "low": -18.9,
+          "high": 20.5
+        },
+        "No overbooking": {
+          "cost_per_night": 124.4,
+          "nights_with_walks": 0,
+          "guests_walked": 0,
+          "rooms_left_empty": 306
+        },
+        "Fixed share": {
+          "cost_per_night": 205.5,
+          "nights_with_walks": 89,
+          "guests_walked": 147,
+          "rooms_left_empty": 138
+        },
+        "Past rate with margin": {
+          "cost_per_night": 133.3,
+          "nights_with_walks": 39,
+          "guests_walked": 56,
+          "rooms_left_empty": 188
+        },
+        "Model": {
+          "cost_per_night": 124.0,
+          "nights_with_walks": 40,
+          "guests_walked": 52,
+          "rooms_left_empty": 175
+        }
+      },
+      "7": {
+        "nights": 246,
+        "saving_vs_none": {
+          "mean": 1.0,
+          "low": -24.8,
+          "high": 27.9
+        },
+        "No overbooking": {
+          "cost_per_night": 181.3,
+          "nights_with_walks": 0,
+          "guests_walked": 0,
+          "rooms_left_empty": 446
+        },
+        "Fixed share": {
+          "cost_per_night": 483.9,
+          "nights_with_walks": 154,
+          "guests_walked": 435,
+          "rooms_left_empty": 103
+        },
+        "Past rate with margin": {
+          "cost_per_night": 295.5,
+          "nights_with_walks": 92,
+          "guests_walked": 220,
+          "rooms_left_empty": 177
+        },
+        "Model": {
+          "cost_per_night": 180.3,
+          "nights_with_walks": 56,
+          "guests_walked": 91,
+          "rooms_left_empty": 216
+        }
+      },
+      "14": {
+        "nights": 246,
+        "saving_vs_none": {
+          "mean": 93.5,
+          "low": 56.1,
+          "high": 127.8
+        },
+        "No overbooking": {
+          "cost_per_night": 352.0,
+          "nights_with_walks": 0,
+          "guests_walked": 0,
+          "rooms_left_empty": 866
+        },
+        "Fixed share": {
+          "cost_per_night": 560.6,
+          "nights_with_walks": 149,
+          "guests_walked": 490,
+          "rooms_left_empty": 154
+        },
+        "Past rate with margin": {
+          "cost_per_night": 364.6,
+          "nights_with_walks": 85,
+          "guests_walked": 244,
+          "rooms_left_empty": 287
+        },
+        "Model": {
+          "cost_per_night": 258.5,
+          "nights_with_walks": 34,
+          "guests_walked": 58,
+          "rooms_left_empty": 491
+        }
+      },
+      "30": {
+        "nights": 246,
+        "saving_vs_none": {
+          "mean": 171.3,
+          "low": 151.3,
+          "high": 190.2
+        },
+        "No overbooking": {
+          "cost_per_night": 542.7,
+          "nights_with_walks": 0,
+          "guests_walked": 0,
+          "rooms_left_empty": 1335
+        },
+        "Fixed share": {
+          "cost_per_night": 719.5,
+          "nights_with_walks": 158,
+          "guests_walked": 634,
+          "rooms_left_empty": 185
+        },
+        "Past rate with margin": {
+          "cost_per_night": 486.8,
+          "nights_with_walks": 98,
+          "guests_walked": 347,
+          "rooms_left_empty": 330
+        },
+        "Model": {
+          "cost_per_night": 371.3,
+          "nights_with_walks": 10,
+          "guests_walked": 17,
+          "rooms_left_empty": 871
+        }
+      }
+    }
+  },
+  "ablation": {
+    "with_leaky_columns": {
+      "roc_auc": 0.8705,
+      "pr_auc": 0.3744,
+      "brier": 0.0426,
+      "calibration_error": 0.0122
+    },
+    "without_special_requests": {
+      "roc_auc": 0.7379,
+      "pr_auc": 0.1653,
+      "brier": 0.0487,
+      "calibration_error": 0.0143
+    }
+  }
+}

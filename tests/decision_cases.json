@@ -1,0 +1,482 @@
+[
+{
+"mean": 7.14,
+"sd": 4.94,
+"booked": 95,
+"empty": 300,
+"walk": 10,
+"extra": 16
+},
+{
+"mean": 18.17,
+"sd": 8.19,
+"booked": 121,
+"empty": 100,
+"walk": 100,
+"extra": 18
+},
+{
+"mean": 5.75,
+"sd": 6.48,
+"booked": 139,
+"empty": 300,
+"walk": 800,
+"extra": 1
+},
+{
+"mean": 19.17,
+"sd": 1.44,
+"booked": 39,
+"empty": 300,
+"walk": 10,
+"extra": 21
+},
+{
+"mean": 20.14,
+"sd": 0.67,
+"booked": 11,
+"empty": 100,
+"walk": 10,
+"extra": 11
+},
+{
+"mean": 24.71,
+"sd": 2.5,
+"booked": 100,
+"empty": 300,
+"walk": 800,
+"extra": 23
+},
+{
+"mean": 21.84,
+"sd": 5.23,
+"booked": 35,
+"empty": 100,
+"walk": 10,
+"extra": 28
+},
+{
+"mean": 1.08,
+"sd": 4.5,
+"booked": 67,
+"empty": 300,
+"walk": 250,
+"extra": 1
+},
+{
+"mean": 12.63,
+"sd": 7.52,
+"booked": 147,
+"empty": 100,
+"walk": 800,
+"extra": 3
+},
+{
+"mean": 17.53,
+"sd": 8.15,
+"booked": 8,
+"empty": 100,
+"walk": 100,
+"extra": 8
+},
+{
+"mean": 20.96,
+"sd": 3.0,
+"booked": 139,
+"empty": 10,
+"walk": 100,
+"extra": 16
+},
+{
+"mean": 18.99,
+"sd": 8.89,
+"booked": 69,
+"empty": 100,
+"walk": 10,
+"extra": 30
+},
+{
+"mean": 1.9,
+"sd": 7.7,
+"booked": 124,
+"empty": 10,
+"walk": 250,
+"extra": 0
+},
+{
+"mean": 24.02,
+"sd": 3.75,
+"booked": 39,
+"empty": 10,
+"walk": 250,
+"extra": 17
+},
+{
+"mean": 12.81,
+"sd": 3.8,
+"booked": 31,
+"empty": 10,
+"walk": 10,
+"extra": 12
+},
+{
+"mean": 11.33,
+"sd": 5.32,
+"booked": 142,
+"empty": 100,
+"walk": 100,
+"extra": 11
+},
+{
+"mean": 29.96,
+"sd": 2.86,
+"booked": 20,
+"empty": 10,
+"walk": 10,
+"extra": 20
+},
+{
+"mean": 28.47,
+"sd": 8.75,
+"booked": 75,
+"empty": 100,
+"walk": 100,
+"extra": 28
+},
+{
+"mean": 20.69,
+"sd": 8.82,
+"booked": 87,
+"empty": 100,
+"walk": 250,
+"extra": 15
+},
+{
+"mean": 28.76,
+"sd": 8.08,
+"booked": 97,
+"empty": 300,
+"walk": 800,
+"extra": 23
+},
+{
+"mean": 26.1,
+"sd": 3.54,
+"booked": 144,
+"empty": 10,
+"walk": 250,
+"extra": 19
+},
+{
+"mean": 12.94,
+"sd": 6.51,
+"booked": 61,
+"empty": 100,
+"walk": 800,
+"extra": 4
+},
+{
+"mean": 29.33,
+"sd": 4.74,
+"booked": 141,
+"empty": 100,
+"walk": 10,
+"extra": 35
+},
+{
+"mean": 23.65,
+"sd": 8.89,
+"booked": 81,
+"empty": 10,
+"walk": 800,
+"extra": 3
+},
+{
+"mean": 18.47,
+"sd": 5.73,
+"booked": 16,
+"empty": 100,
+"walk": 800,
+"extra": 11
+},
+{
+"mean": 10.59,
+"sd": 8.26,
+"booked": 72,
+"empty": 300,
+"walk": 10,
+"extra": 25
+},
+{
+"mean": 17.68,
+"sd": 8.6,
+"booked": 6,
+"empty": 100,
+"walk": 250,
+"extra": 6
+},
+{
+"mean": 18.84,
+"sd": 2.76,
+"booked": 82,
+"empty": 60,
+"walk": 250,
+"extra": 16
+},
+{
+"mean": 5.56,
+"sd": 6.85,
+"booked": 68,
+"empty": 100,
+"walk": 800,
+"extra": 0
+},
+{
+"mean": 3.15,
+"sd": 7.34,
+"booked": 146,
+"empty": 60,
+"walk": 250,
+"extra": 0
+},
+{
+"mean": 15.0,
+"sd": 5.92,
+"booked": 69,
+"empty": 60,
+"walk": 250,
+"extra": 9
+},
+{
+"mean": 5.62,
+"sd": 3.97,
+"booked": 25,
+"empty": 10,
+"walk": 250,
+"extra": 0
+},
+{
+"mean": 28.47,
+"sd": 6.11,
+"booked": 58,
+"empty": 300,
+"walk": 100,
+"extra": 32
+},
+{
+"mean": 2.4,
+"sd": 6.7,
+"booked": 56,
+"empty": 300,
+"walk": 250,
+"extra": 3
+},
+{
+"mean": 6.75,
+"sd": 1.18,
+"booked": 136,
+"empty": 60,
+"walk": 250,
+"extra": 5
+},
+{
+"mean": 24.2,
+"sd": 7.56,
+"booked": 47,
+"empty": 100,
+"walk": 250,
+"extra": 19
+},
+{
+"mean": 24.22,
+"sd": 5.81,
+"booked": 89,
+"empty": 60,
+"walk": 800,
+"extra": 15
+},
+{
+"mean": 8.76,
+"sd": 7.17,
+"booked": 70,
+"empty": 300,
+"walk": 250,
+"extra": 9
+},
+{
+"mean": 19.03,
+"sd": 2.68,
+"booked": 146,
+"empty": 300,
+"walk": 10,
+"extra": 23
+},
+{
+"mean": 27.62,
+"sd": 1.49,
+"booked": 2,
+"empty": 300,
+"walk": 800,
+"extra": 2
+},
+{
+"mean": 16.77,
+"sd": 8.87,
+"booked": 57,
+"empty": 10,
+"walk": 800,
+"extra": 0
+},
+{
+"mean": 25.1,
+"sd": 6.0,
+"booked": 133,
+"empty": 100,
+"walk": 250,
+"extra": 21
+},
+{
+"mean": 26.69,
+"sd": 7.77,
+"booked": 74,
+"empty": 10,
+"walk": 100,
+"extra": 16
+},
+{
+"mean": 1.35,
+"sd": 8.14,
+"booked": 132,
+"empty": 60,
+"walk": 800,
+"extra": 0
+},
+{
+"mean": 17.31,
+"sd": 0.22,
+"booked": 31,
+"empty": 60,
+"walk": 250,
+"extra": 17
+},
+{
+"mean": 7.17,
+"sd": 0.28,
+"booked": 138,
+"empty": 300,
+"walk": 10,
+"extra": 7
+},
+{
+"mean": 28.17,
+"sd": 5.55,
+"booked": 88,
+"empty": 60,
+"walk": 250,
+"extra": 23
+},
+{
+"mean": 29.16,
+"sd": 4.91,
+"booked": 16,
+"empty": 100,
+"walk": 100,
+"extra": 16
+},
+{
+"mean": 5.92,
+"sd": 4.86,
+"booked": 31,
+"empty": 60,
+"walk": 100,
+"extra": 4
+},
+{
+"mean": 23.75,
+"sd": 8.3,
+"booked": 33,
+"empty": 10,
+"walk": 800,
+"extra": 5
+},
+{
+"mean": 18.86,
+"sd": 7.78,
+"booked": 13,
+"empty": 100,
+"walk": 100,
+"extra": 13
+},
+{
+"mean": 8.06,
+"sd": 4.79,
+"booked": 109,
+"empty": 10,
+"walk": 800,
+"extra": 0
+},
+{
+"mean": 9.69,
+"sd": 7.39,
+"booked": 15,
+"empty": 60,
+"walk": 10,
+"extra": 15
+},
+{
+"mean": 3.74,
+"sd": 0.71,
+"booked": 9,
+"empty": 10,
+"walk": 800,
+"extra": 2
+},
+{
+"mean": 9.48,
+"sd": 2.9,
+"booked": 90,
+"empty": 300,
+"walk": 800,
+"extra": 7
+},
+{
+"mean": 17.6,
+"sd": 3.31,
+"booked": 49,
+"empty": 100,
+"walk": 800,
+"extra": 13
+},
+{
+"mean": 3.71,
+"sd": 5.04,
+"booked": 98,
+"empty": 10,
+"walk": 100,
+"extra": 0
+},
+{
+"mean": 1.29,
+"sd": 4.2,
+"booked": 139,
+"empty": 300,
+"walk": 10,
+"extra": 9
+},
+{
+"mean": 18.69,
+"sd": 3.94,
+"booked": 96,
+"empty": 300,
+"walk": 250,
+"extra": 19
+},
+{
+"mean": 12.62,
+"sd": 6.28,
+"booked": 118,
+"empty": 10,
+"walk": 100,
+"extra": 4
+}
+]
