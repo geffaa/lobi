@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type FormEvent } from 'react';
+import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import { type Reviews, useData } from './data';
 
 const COMPLAINT = 1, PRAISE = 2;
@@ -9,6 +9,12 @@ export function ReviewsPage() {
   const { data, failed } = useData<Reviews>('reviews.json');
   const [aspect, setAspect] = useState(4);
   const [kind, setKind] = useState(COMPLAINT);
+
+  const list = useRef<HTMLHeadingElement>(null);
+  // On a phone the reviews sit below the chart, so bring them into view.
+  const showList = () => {
+    if (list.current && list.current.getBoundingClientRect().top > innerHeight * 0.8) list.current.scrollIntoView({ block: 'start' });
+  };
 
   const rows = useMemo(() => data?.aspects.map((name, i) => ({
     name, i,
@@ -32,8 +38,8 @@ export function ReviewsPage() {
             <div key={r.i} className="aspect">
               {([[COMPLAINT, r.bad, 'bad'], [PRAISE, r.good, 'good']] as const).map(([k, n, cls]) => (
                 <button key={k} type="button" className={cls} aria-pressed={aspect === r.i && kind === k}
-                  aria-label={`${r.name}: ${n} ${k === COMPLAINT ? 'complaints' : 'reviews with praise'}`} onClick={() => { setAspect(r.i); setKind(k); }}>
-                  <i style={{ width: `${(n / max) * 100}%` }} /><span>{n}</span>
+                  aria-label={`${r.name}: ${n} ${k === COMPLAINT ? 'complaints' : 'reviews with praise'}`} onClick={() => { setAspect(r.i); setKind(k); showList(); }}>
+                  <i style={{ width: `calc((100% - 2.75rem) * ${n / max})` }} /><span>{n}</span>
                 </button>
               ))}
               <b>{r.name}</b>
@@ -43,7 +49,7 @@ export function ReviewsPage() {
       </section>
       <section>
         <TryReview aspects={data.aspects} />
-        <h2>{data.aspects[aspect]}: {shown.length} {kind === COMPLAINT ? 'complaints' : 'with praise'}</h2>
+        <h2 ref={list}>{data.aspects[aspect]}: {shown.length} {kind === COMPLAINT ? 'complaints' : 'with praise'}</h2>
         {shown.length === 0 && <p>No reviews here. Select another bar.</p>}
         <ul className="quotes">
           {shown.map((r, i) => (
