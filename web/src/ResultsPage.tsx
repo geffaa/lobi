@@ -14,17 +14,17 @@ export function ResultsPage() {
   const max = Math.max(...policies.flatMap(([, p]) => POLICIES.map((k) => p[k].cost_per_night)));
   return (
     <div className="results">
-      <h1>It cuts costs by {pct(saved)} a month ahead, and stops helping in the last week</h1>
+      <h1>In simulation, it cuts costs by {pct(saved)} a month ahead, and stops helping in the last week</h1>
       <p className="why">
         Tested on {month.nights} hotel nights from May to August 2017 that the model never saw. Each night assumes the hotel was full on paper, every extra guest arrives,
         an empty room costs €100 and turning a guest away costs €250.
       </p>
 
       <h2>Average cost per night</h2>
+      <p className="key policy"><span><i className="p0" />No overbooking</span><span><i className="p1" />Same share every night</span><span><i className="p2" />Past rate with a safety margin</span><span><i className="p3" />Lobi</span></p>
       <div className="costs">
         {policies.map(([days, p]) => <CostGroup key={days} days={days} p={p} max={max} />)}
       </div>
-      <p className="key policy"><span><i className="p0" />No overbooking</span><span><i className="p1" />Same share every night</span><span><i className="p2" />Past rate with a safety margin</span><span><i className="p3" />Lobi</span></p>
 
       <div className="two">
         <section>

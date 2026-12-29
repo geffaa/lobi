@@ -1,0 +1,5 @@
+{
+  "framework": "vite",
+  "buildCommand": "VITE_API=off npm run build",
+  "outputDirectory": "dist"
+}

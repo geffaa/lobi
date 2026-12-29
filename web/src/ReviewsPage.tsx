@@ -29,7 +29,7 @@ export function ReviewsPage() {
   const shown = data.reviews.filter((r) => has(r.model[aspect], kind));
   return (
     <div className="reviews">
-      <section>
+      <section className="summary">
         <h1>{rows[0]!.name} draws the most complaints</h1>
         <p className="why">What {data.reviews.length} Indonesian guest reviews say about ten parts of a stay. Select a bar to read the reviews behind it.</p>
         <div className="aspects" role="group" aria-label="Complaints and praise by topic">
@@ -71,6 +71,7 @@ function TryReview({ aspects }: { aspects: string[] }) {
   const [result, setResult] = useState<number[]>();
   const [state, setState] = useState<'idle' | 'busy' | 'failed'>('idle');
   useEffect(() => {
+    if (import.meta.env.VITE_API === 'off') return; // published as static files
     fetch('./api/health').then((r) => (r.ok ? r.json() : undefined)).then((h) => setReady(h?.reviews === true), () => setReady(false));
   }, []);
   if (!ready) return null;

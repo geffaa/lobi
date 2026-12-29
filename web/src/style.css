@@ -15,9 +15,11 @@ ul { list-style: none; }
 :focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
 main, footer { max-width: 82rem; margin: 0 auto; padding: 2rem 2rem 3rem; }
 footer { padding-block: 1.25rem 2rem; font-size: .875rem; color: var(--muted); }
-header { display: flex; flex-wrap: wrap; align-items: center; gap: 0 2.5rem; background: var(--plum); padding: 0 max(2rem, calc(50vw - 39rem)); }
+.top { display: flex; flex-wrap: wrap; align-items: center; gap: 0 2.5rem; background: var(--plum); padding: 0 max(2rem, calc(50vw - 39rem)); }
 .brand { color: var(--brass); font-size: 1.625rem; font-weight: 800; letter-spacing: -.03em; text-decoration: none; }
 header nav { display: flex; gap: 1.75rem; }
+.source { margin-left: auto; color: #e9dcee; } .source:hover { color: #fff; }
+.intro { max-width: 70ch; margin-bottom: 1.5rem; font-size: 1.125rem; }
 header nav a { color: #e9dcee; text-decoration: none; padding: 1rem 0 .8rem; border-bottom: 4px solid transparent; }
 header nav a:hover { color: #fff; }
 header nav a[aria-current] { color: #fff; border-color: var(--brass); }
@@ -27,6 +29,7 @@ header :focus-visible { outline-color: var(--brass); }
 .caution { margin-top: .75rem; color: var(--red); font-weight: 550; max-width: 52ch; }
 button { font: inherit; font-weight: 600; line-height: 1.2; color: var(--ink); background: var(--card); border: 1.5px solid var(--plum); border-radius: 6px; padding: .65rem 1rem; cursor: pointer; }
 button:hover:not(:disabled) { background: var(--desk); }
+button:disabled { opacity: .45; cursor: default; }
 
 .controls { display: flex; flex-wrap: wrap; gap: 1rem 2.5rem; }
 fieldset { display: flex; align-items: center; min-width: 0; }
@@ -60,6 +63,7 @@ figure .actual text { fill: var(--ink); font-weight: 700; }
 .outcome p { flex: 1 1 20rem; }
 
 .season { margin-top: 2.25rem; }
+.season-head { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; } .season-head h2 { margin-right: auto; } .season-head button { padding: .45rem .8rem; }
 .season > p, .rack > p { color: var(--muted); }
 .season svg { display: block; width: 100%; height: 8.5rem; margin-top: .75rem; background: var(--desk); cursor: pointer; touch-action: pan-y; }
 .season .range { fill: #a98bb3; }
@@ -88,6 +92,7 @@ figure .actual text { fill: var(--ink); font-weight: 700; }
 .rack .big { display: block; padding-bottom: .6rem; } .rack .big dd { font-size: 2.25rem; font-weight: 750; line-height: 1.1; text-align: left; letter-spacing: -.02em; }
 
 .reviews { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 2.5rem 4rem; align-items: start; }
+.summary { position: sticky; top: 2rem; }
 .aspects { margin-top: 1.75rem; }
 .aspect, .aspect-head { display: grid; grid-template-columns: 1fr 9.5rem 1fr; align-items: center; }
 .aspect-head { font-weight: 600; padding-bottom: .3rem; } .aspect-head span:first-child { text-align: right; }
@@ -97,7 +102,7 @@ figure .actual text { fill: var(--ink); font-weight: 700; }
 .aspect i { height: 1.5rem; min-width: 2px; flex: none; }
 .aspect .bad i { background: #dd9a9e; } .aspect .good i { background: #8fbfc0; }
 .aspect .bad[aria-pressed=true] i { background: var(--red); } .aspect .good[aria-pressed=true] i { background: var(--teal); }
-.quotes { margin-top: .75rem; max-height: 36rem; overflow: auto; border-top: 1px solid var(--line); }
+.quotes { margin-top: .75rem; border-top: 1px solid var(--line); }
 .quotes li { padding: .8rem .5rem .8rem 0; border-bottom: 1px solid var(--line); }
 .quotes p { overflow-wrap: anywhere; } .quotes small { display: block; margin-top: .3rem; font-size: .875rem; color: var(--red); }
 .try { background: var(--desk); padding: 1.25rem; margin-bottom: 2rem; border-top: 3px solid var(--brass); }
@@ -110,7 +115,7 @@ figure .actual text { fill: var(--ink); font-weight: 700; }
 .bars div { position: relative; } .bars span { position: absolute; bottom: 100%; left: 50%; translate: -50%; font-size: .8125rem; font-weight: 600; }
 .costs p { font-size: .9375rem; color: var(--muted); } .costs h3 { margin-top: .5rem; }
 .p0 { background: #8b8190; } .p1 { background: #d9d0dd; } .p2 { background: #b99bc4; } .p3 { background: var(--plum); }
-.policy { margin-top: 1.25rem; }
+.policy { margin-bottom: 1rem; }
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 4rem; } .two p { max-width: 60ch; margin-top: .4rem; }
 table { width: 100%; border-collapse: collapse; margin-bottom: .8rem; }
 th, td { text-align: right; padding: .5rem 0 .5rem 1rem; border-bottom: 1px solid var(--line); font-weight: 400; font-variant-numeric: tabular-nums; }
@@ -118,13 +123,14 @@ th:first-child { text-align: left; padding-left: 0; } thead th { color: var(--mu
 
 @media (max-width: 900px) {
   main, footer { padding-inline: 1.1rem; } main { padding-top: 1.25rem; }
-  header { padding: .6rem 1.1rem 0; } header nav { width: 100%; gap: 1.1rem; } header nav a { padding: .5rem 0 .45rem; font-size: .9375rem; }
+  .top { padding: .6rem 1.1rem 0; } .source { order: 1; font-size: .9375rem; } header nav { order: 2; width: 100%; gap: 1.1rem; } header nav a { padding: .5rem 0 .45rem; font-size: .9375rem; }
   .decision, .reviews, .rack-row, .two { grid-template-columns: minmax(0, 1fr); }
+  .season-head h2 { width: 100%; } .season-head button { flex: 1; } .season > p { margin-top: .5rem; }
   .rack-row { gap: 1.25rem; } .decision { margin-top: 1.25rem; }
   legend { float: none; margin: 0 0 .3rem; } fieldset { flex-wrap: wrap; } fieldset legend { width: 100%; }
   .costs { grid-template-columns: minmax(0, 1fr); } .bars { height: 10rem; }
   .aspect, .aspect-head { grid-template-columns: 1fr 7.5rem 1fr; font-size: .9375rem; }
-  .quotes { max-height: none; }
+  .summary { position: static; }
   figure text { font-size: 22px; }
   .costs .bars { height: 8rem; }
 }

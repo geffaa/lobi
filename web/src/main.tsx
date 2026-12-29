@@ -21,13 +21,14 @@ function App() {
   }, []);
   return (
     <>
-      <header>
+      <header className="top">
         <a className="brand" href="#rooms">Lobi</a>
         <nav aria-label="Main">
           {Object.entries(PAGES).map(([id, label]) => (
             <a key={id} href={`#${id}`} aria-current={id === page ? 'page' : undefined}>{label}</a>
           ))}
         </nav>
+        <a className="source" href="https://github.com/geffaa/lobi">Source code</a>
       </header>
       <main>{page === 'rooms' ? <NightPage /> : page === 'reviews' ? <ReviewsPage /> : <ResultsPage />}</main>
       <footer>

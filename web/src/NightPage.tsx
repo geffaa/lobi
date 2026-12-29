@@ -6,6 +6,7 @@ const DAYS = [30, 14, 7, 3, 1];
 const PROVEN = 14; // savings were only measurable this far ahead or further
 const longDate = (iso: string) =>
   new Date(iso + 'T00:00').toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+const euro = (n: number) => `€${n.toLocaleString('en-GB')}`;
 const plural = (n: number, one: string, many = one + 's') => `${n} ${n === 1 ? one : many}`;
 
 export function NightPage() {
@@ -28,6 +29,9 @@ export function NightPage() {
 
   return (
     <div className="night">
+      <p className="intro">
+        Some guests cancel or never arrive, and their rooms stay empty. Lobi estimates how many bookings a hotel will lose on a given night, then suggests how many extra rooms to sell.
+      </p>
       <section className="controls" aria-label="Night">
         <Choice label="Hotel" value={hotel} onChange={setHotel} options={[['city', 'City hotel'], ['resort', 'Resort']]} />
         <Choice label="Days before arrival" value={days} onChange={setDays} options={DAYS.map((d) => [d, String(d)])} />
@@ -82,7 +86,7 @@ function Money({ label, value, max, onChange }: { label: string; value: number; 
   return (
     <label className="money">
       <span>{label}</span>
-      <output>€{value}</output>
+      <output>{euro(value)}</output>
       <input type="range" min={10} max={max} step={10} value={value} onChange={(e) => onChange(+e.target.value)} />
     </label>
   );
@@ -95,8 +99,8 @@ function Outcome({ lost, extra, empty, walk }: { lost: number; extra: number; em
   return (
     <p>
       <b>{plural(lost, 'booking')} fell through.</b>{' '}
-      {lost > extra ? `${plural(lost - extra, 'room')} would stay empty` : lost < extra ? `${plural(extra - lost, 'guest')} would be turned away` : 'Every room would be filled'}, costing €{cost}.{' '}
-      {diff === 0 ? 'Not overbooking would cost the same.' : `Not overbooking would cost €${without}.`}
+      {lost > extra ? `${plural(lost - extra, 'room')} would stay empty` : lost < extra ? `${plural(extra - lost, 'guest')} would be turned away` : 'Every room would be filled'}, costing {euro(cost)}.{' '}
+      {diff === 0 ? 'Not overbooking would cost the same.' : `Not overbooking would cost ${euro(without)}.`}
     </p>
   );
 }
@@ -125,7 +129,7 @@ function Distribution({ mean, sd, booked, extra, actual }: { mean: number; sd: n
         {extra > 0 && <line x1={extra * step} x2={extra * step} y1="22" y2={base} className="cut" />}
         {extra > 0 && <text x={extra * step} y="15" className="cut-text" style={{ textAnchor: extra * step < 130 ? 'start' : extra * step > W - 130 ? 'end' : 'middle' }}>{plural(extra, 'extra room')}</text>}
         {actual !== undefined && (
-          <g className="actual"><path d={`M${x(actual)} ${base - 2}l-8 -14h16z`} /><text x={x(actual)} y={base + 40}>happened: {actual}</text></g>
+          <g className="actual"><path d={`M${x(actual)} ${base - 2}l-8 -14h16z`} /><text x={x(actual)} y={base + 40}>Happened: {actual}</text></g>
         )}
       </svg>
       <p className="key"><span><i className="risk" />Guests turned away</span><span><i className="safe" />Covered</span></p>
@@ -152,7 +156,11 @@ function Season({ nights, at, onPick, reveal }: { nights: Night[]; at: number; o
   };
   return (
     <section className="season">
-      <h2>Pick a night</h2>
+      <div className="season-head">
+        <h2>Pick a night</h2>
+        <button type="button" disabled={at === 0} onClick={() => onPick(at - 1)}>Previous night</button>
+        <button type="button" disabled={at === nights.length - 1} onClick={() => onPick(at + 1)}>Next night</button>
+      </div>
       <p>Bars show the likely range of lost bookings.{reveal && ' Dots show what happened.'}</p>
       <svg ref={ref} viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" role="slider" tabIndex={0}
         aria-label="Night" aria-valuemin={0} aria-valuemax={nights.length - 1} aria-valuenow={at} aria-valuetext={longDate(nights[at]![0])}
