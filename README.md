@@ -2,7 +2,7 @@
 
 Lobi helps a hotel answer two questions. How many extra rooms is it safe to sell for a given night? What do guests complain about?
 
-[Try it in your browser](https://lobi-sand.vercel.app). The hosted version is static, so the form for reading your own review only appears when you run the Python service.
+[Try it in your browser](https://lobi-sand.vercel.app). The hosted version is static, so the form for reading your own review only appears when you run the Python service. It opens in Indonesian. Use the ID and EN buttons to switch, or add `?lang=en` to the link.
 
 It has three parts:
 

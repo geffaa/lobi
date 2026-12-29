@@ -1,11 +1,13 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import { type Reviews, useData } from './data';
+import { useText } from './i18n';
 
 const COMPLAINT = 1, PRAISE = 2;
 const has = (v: number | undefined, bit: number) => ((v ?? 0) & bit) !== 0;
-const word = (v: number) => ['not mentioned', 'complaint', 'praise', 'both'][v];
 
 export function ReviewsPage() {
+  const { t } = useText();
+  const topic = (name: string) => t.topics[name] ?? name;
   const { data, failed } = useData<Reviews>('reviews.json');
   const [aspect, setAspect] = useState(4);
   const [kind, setKind] = useState(COMPLAINT);
@@ -22,40 +24,40 @@ export function ReviewsPage() {
     good: data.reviews.filter((r) => has(r.model[i], PRAISE)).length,
   })).sort((a, b) => b.bad - a.bad), [data]);
 
-  if (failed) return <p className="message">The reviews could not be loaded. Check your connection and reload the page.</p>;
-  if (!data || !rows) return <p className="message">Loading reviews</p>;
+  if (failed) return <p className="message">{t.reviewsFailed}</p>;
+  if (!data || !rows) return <p className="message">{t.loadingReviews}</p>;
 
   const max = Math.max(...rows.flatMap((r) => [r.bad, r.good]));
   const shown = data.reviews.filter((r) => has(r.model[aspect], kind));
   return (
     <div className="reviews">
       <section className="summary">
-        <h1>{rows[0]!.name} draws the most complaints</h1>
-        <p className="why">What {data.reviews.length} Indonesian guest reviews say about ten parts of a stay. Select a bar to read the reviews behind it.</p>
-        <div className="aspects" role="group" aria-label="Complaints and praise by topic">
-          <div className="aspect-head"><span>Complaints</span><span /><span>Praise</span></div>
+        <h1>{t.mostComplaints(topic(rows[0]!.name))}</h1>
+        <p className="why">{t.reviewsWhy(data.reviews.length)}</p>
+        <div className="aspects" role="group" aria-label={t.byTopic}>
+          <div className="aspect-head"><span>{t.complaints}</span><span /><span>{t.praise}</span></div>
           {rows.map((r) => (
             <div key={r.i} className="aspect">
               {([[COMPLAINT, r.bad, 'bad'], [PRAISE, r.good, 'good']] as const).map(([k, n, cls]) => (
                 <button key={k} type="button" className={cls} aria-pressed={aspect === r.i && kind === k}
-                  aria-label={`${r.name}: ${n} ${k === COMPLAINT ? 'complaints' : 'reviews with praise'}`} onClick={() => { setAspect(r.i); setKind(k); showList(); }}>
+                  aria-label={`${topic(r.name)}: ${k === COMPLAINT ? t.complaintCount(n) : t.praiseCount(n)}`} onClick={() => { setAspect(r.i); setKind(k); showList(); }}>
                   <i style={{ width: `calc((100% - 2.75rem) * ${n / max})` }} /><span>{n}</span>
                 </button>
               ))}
-              <b>{r.name}</b>
+              <b>{topic(r.name)}</b>
             </div>
           ))}
         </div>
       </section>
       <section>
         <TryReview aspects={data.aspects} />
-        <h2 ref={list}>{data.aspects[aspect]}: {shown.length} {kind === COMPLAINT ? 'complaints' : 'with praise'}</h2>
-        {shown.length === 0 && <p>No reviews here. Select another bar.</p>}
+        <h2 ref={list}>{topic(data.aspects[aspect]!)}: {kind === COMPLAINT ? t.complaintCount(shown.length) : t.praiseCount(shown.length)}</h2>
+        {shown.length === 0 && <p>{t.none}</p>}
         <ul className="quotes">
           {shown.map((r, i) => (
             <li key={i}>
               <p lang="id">{r.text}</p>
-              {!has(r.label[aspect], kind) && <small>The model may be wrong here. The person who labelled this review marked it as {word(r.label[aspect]!)}.</small>}
+              {!has(r.label[aspect], kind) && <small>{t.mayBeWrong(t.words[r.label[aspect]!]!)}</small>}
             </li>
           ))}
         </ul>
@@ -66,6 +68,7 @@ export function ReviewsPage() {
 
 /** Needs the Python service, so it only appears when that is running. */
 function TryReview({ aspects }: { aspects: string[] }) {
+  const { t } = useText();
   const [ready, setReady] = useState(false);
   const [text, setText] = useState('Kamarnya bersih dan stafnya ramah, tapi wifi lemot dan AC bocor.');
   const [result, setResult] = useState<number[]>();
@@ -88,14 +91,14 @@ function TryReview({ aspects }: { aspects: string[] }) {
   const found = result?.map((v, i) => [aspects[i]!, v] as const).filter(([, v]) => v > 0);
   return (
     <form className="try" onSubmit={submit}>
-      <label htmlFor="review"><h2>Try a review in Indonesian</h2></label>
+      <label htmlFor="review"><h2>{t.tryTitle}</h2></label>
       <textarea id="review" lang="id" rows={3} maxLength={1000} required value={text} onChange={(e) => setText(e.target.value)} />
-      <button type="submit" disabled={state === 'busy'}>{state === 'busy' ? 'Reading review' : 'Read review'}</button>
+      <button type="submit" disabled={state === 'busy'}>{state === 'busy' ? t.reading : t.read}</button>
       <div role="status">
-        {state === 'failed' && <p className="caution">The review could not be read. Try again in a moment.</p>}
+        {state === 'failed' && <p className="caution">{t.readFailed}</p>}
         {found && state === 'idle' && (found.length === 0
-          ? <p>No topic found. Mention something like the room, staff or breakfast.</p>
-          : <ul className="found">{found.map(([name, v]) => <li key={name} className={has(v, COMPLAINT) ? 'bad' : 'good'}>{name}: {word(v)}</li>)}</ul>)}
+          ? <p>{t.noTopic}</p>
+          : <ul className="found">{found.map(([name, v]) => <li key={name} className={has(v, COMPLAINT) ? 'bad' : 'good'}>{t.topics[name] ?? name}: {t.words[v]}</li>)}</ul>)}
       </div>
     </form>
   );
