@@ -2,6 +2,8 @@
 
 Lobi helps a hotel answer two questions. How many extra rooms is it safe to sell for a given night? What do guests complain about?
 
+[Try it in your browser](https://lobi-sand.vercel.app). The hosted version is static, so the form for reading your own review only appears when you run the Python service.
+
 It has three parts:
 
 - A model that estimates the chance that each booking will be cancelled or not show up.
